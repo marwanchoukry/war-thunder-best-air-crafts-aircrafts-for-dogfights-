@@ -1,0 +1,364 @@
+/* الإعدادات العامة للصفحة */
+body {
+    background: linear-gradient(135deg, #ff0000 0%, #000000 100%);
+    min-height: 100vh; /* كيبقى واخد طول الشاشة كاملة */
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* بدلها لـ flex-start باش يبدا من الفوق وميقطعش اللوغو */
+    padding: 50px 0;         /* كنزيدو مساحة خاوية لتحت والفوق باش تقدر تسكرولي مرتاح */
+    
+    /* هادو هما أهم جوج سطورة */
+    overflow-y: smooth;        /* كيخلي السكرول يبان غير إلا كانت الصفحة طويلة */
+    overflow-x: hidden;      /* كيمنع السكرول ديال الجناب */
+}
+
+/* تعديل بسيط للـ container باش يجي مقاد مع السكرول */
+.container {
+    display: flex;
+    flex-direction: column; /* كيخليهم يجو وحدة تحت وحدة */
+    align-items: center;    /* كيجيبهم في وسط العرض */
+    gap: 30px;              /* المسافة بين اللوغو والكتيبة والزر */
+    width: 100%;            /* كياخد العرض كامل */
+    padding-bottom: 50px;   /* كيزيد مساحة خاوية لتحت باش الزر ميبقاش لاصق فالحافة */
+}
+/* الصندوق اللي جامعهم */
+.container {
+    display: flex;
+    flex-direction: column; /* وحدة تحت وحدة */
+    align-items: center;
+    gap: -50px;              /* المسافة بين التصويرة 1 و 2 */
+}
+
+/* --- تعديل التصويرة الأولى (الفوقانية) --- */
+.logo-top {
+    width: 150px;           /* الحجم: صغّر أو كبّر هاد الرقم */
+    mix-blend-mode: screen; /* كيحيد المربعات لي فالتصويرة الأولى */
+    filter: brightness(1.2);
+    
+    /* البلاصة: تحكم فيها بـ margin */
+    margin-top: -20px;        
+    margin-left: 0px;       
+    
+    transition: 0.3s ease;
+}
+
+/* --- تعديل التصويرة الثانية (التحتانية) --- */
+.logo-bottom {
+    width: 500px;           /* الحجم ديال التانية بوحدها */
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+    
+    /* البلاصة */
+    margin-bottom: 0px;     
+    margin-right: 0px;      
+    
+    transition: 0.3s ease;
+}
+.section-title {
+    color: #ffffff;         /* لون ذهبي */
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+    margin: 25px 0;         /* مساحة خفيفة فوق وتحت الكتيبة */
+    letter-spacing: 1px;
+}
+/* الحاوية باش يجي الزر في الوسط */
+.selection-container {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ستايل الزر (The Button) */
+.flag-btn-usa {
+    background: #151515;    /* خلفية كحلة غامقة */
+    border: 2px solid #313131; /* إطار رمادي */
+    width: 200px;           /* عرض الزر */
+    height: 110px;          /* طول الزر */
+    padding: 0px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    /* ظل كيعطيه شكل 3D */
+    box-shadow: 0 5px 0 #000, 0 10px 15px rgba(0,0,0,0.5);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* تنسيق الصورة داخل الزر */
+.flag-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.flag-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* باش العلم يجي مقاد وسط الكادر */
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+/* السمية اللي تحت العلم */
+.flag-name {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 5px 0;
+    text-align: center;
+    border-top: 1px solid #333;
+}
+
+/* --- الأنميشن والتفاعل --- */
+
+/* ملي تحط السوري (Hover) */
+.flag-btn-usa:hover {
+    border-color: #ff0000; /* الإطار كيولي ذهبي */
+    transform: translateY(-2px); /* كيطلع شوية */
+    box-shadow: 0 7px 0 #000, 0 12px 20px rgba(0,0,0,0.6);
+}
+
+.flag-btn-usa:hover img {
+    opacity: 1;
+    filter: brightness(1.2); /* كيشعل العلم */
+}
+
+/* ملي تبرك بالصبع أو السوري (Active/Click) */
+.flag-btn-usa:active {
+    transform: translateY(4px); /* الزر كيهبط لتحت بحال إلا تضغط */
+    box-shadow: 0 1px 0 #000;    /* كينقص الظل */
+    border-color: #fff;        /* الإطار كيولي أبيض للحظة */
+}
+
+/* إضافة لمعان خفيف */
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: 0.5s;
+}
+
+.flag-btn-usa:hover .btn-shine {
+    left: 100%;
+}.ranks-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.rank-btn {
+    background: #ff0000;
+    color: #4a0303;
+    border: 1px solid #444;
+    padding: 10px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.rank-btn:hover {
+    background: #000000;
+    color: #c00000;
+    transform: scale(1.1);
+}
+/* ستايل زر الصين باش يجي قد ميريكان */
+.flag-btn-china {
+    background: #151515;
+    border: 2px solid #313131;
+    width: 200px;  /* نفس عرض زر ميريكان */
+    height: 110px; /* نفس طول زر ميريكان */
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 0 #000, 0 10px 15px rgba(0,0,0,0.5);
+    transition: all 0.2s ease;
+    outline: none;
+    margin-left: 10px; /* مسافة صغيرة بينه وبين ميريكان */
+}
+
+/* التفاعل (Hover) خاص بالصين - توهج أحمر */
+.flag-btn-china:hover {
+    border-color: #ff0000; 
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+.flag-btn-china:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #000;
+}
+
+/* تأكد بلي الصورة داخل زر الصين مقادة */
+.flag-btn-china .flag-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* هادي مهمة باش العلم ميبانش منفوخ */
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+.flag-btn-china:hover img {
+    opacity: 1;
+}
+/* كود كيجمع كاع أزرار الأعلام باش يجو بنفس القياس */
+[class^="flag-btn-"] {
+    background: #151515;
+    border: 2px solid #313131;
+    width: 200px;
+    height: 110px;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 0 #000, 0 10px 15px rgba(0,0,0,0.5);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* تأثير التوهج عند تمرير الفأرة */
+[class^="flag-btn-"]:hover {
+    border-color: #ff0000;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+/* تأثير الضغط */
+[class^="flag-btn-"]:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #000;
+}
+
+/* ضبط الصور داخل الأزرار */
+[class^="flag-btn-"] img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: 0.3s;
+}
+
+[class^="flag-btn-"]:hover img {
+    opacity: 1;
+}
+
+/* تعديل الحاوية باش يجمع الأعلام كاملين وينظمهم */
+.selection-container {
+    display: flex;
+    flex-wrap: wrap; /* كيهبط الأعلام للسطر الثاني إلا مابقاش ليسباس */
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1000px; /* عرض الحاوية */
+    margin: 0 auto;
+}
+/* ستايل حاوية الطيارات */
+.jets-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+/* الكارت ديال الطيارة */
+.jet-card {
+    background: linear-gradient(145deg, #151515, #000);
+    border: 2px solid #333;
+    border-radius: 15px;
+    width: 420px;
+    overflow: hidden;
+    color: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+    transition: 0.4s;
+}
+
+.jet-card:hover {
+    border-color: #ff0000; /* توهج أحمر فاش كتدوز الماوس */
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.2);
+}
+
+.jet-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-bottom: 2px solid #333;
+}
+
+.jet-content {
+    padding: 20px;
+    text-align: left;
+}
+
+.history {
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.specs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #0a0a0a;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+}
+
+/* الأنيميشن الواعر فاش كتخرج الطيارة */
+.jet-card-animation {
+    animation: jetPopIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes jetPopIn {
+    0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+
+/* هاد الجزء هو اللي كيدير داك الـ Effect اللي فالتصويرة (Glow) */
+[class^="flag-btn-"]:hover {
+    transform: scale(1.05); /* كيتنفخ شوية */
+    border-color: #ff0000; /* الإطار كيولي أحمر */
+    
+    /* هادي هي اللي كتدير الشعيل (Glow) اللي شفتي */
+    box-shadow: 0 0 15px #ff0000, 
+                inset 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+/* تأثير اللمعة اللي كتدوز فوق الزاج (Shine) */
+.btn-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        to right, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: 0.5s;
+}
+
+[class^="flag-btn-"]:hover .btn-shine {
+    left: 125%;
+}
